@@ -1,0 +1,14 @@
+namespace atomicfile
+
+test "default publication refuses an existing target and replacement is explicit" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv } {
+        let dir = std.r#test.TempDir.new()?
+        defer dir.close()?
+        let path = dir.join("result")?
+        write_text(path,"first")?
+        let refused = try { write_text(path,"bad")?; false } catch { e => { if e.kind != .Exists { fail e }; true } }
+        assert refused && std.sys.Fs.read_text(path)? == "first"
+        write_text(path,"second",true)?
+        assert std.sys.Fs.read_text(path)? == "second"
+    }
+}

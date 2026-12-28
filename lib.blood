@@ -1,0 +1,17 @@
+namespace atomicfile
+
+/// A same-directory stage is private by default. Link before unlink for
+/// create-only publication, so a competing creator always wins safely.
+pub fn publish(path: str, data: [u8], replace: bool = false) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let stage = std.sys.AtomicFile.create(path,384u32)?
+    try { stage.write_all(data)? } catch {
+        e => { stage.abort(); fail e }
+    }
+    if replace { stage.commit()?; return }
+    defer stage.abort()
+    std.sys.Fs.link_os(stage.temp_path(),std.path.OsPath.from_str(path))?
+}
+
+pub fn write_text(path: str, text: str, replace: bool = false) needs { std.sys.Fs } fails { std.sys.IoError } {
+    publish(path,text,replace)?
+}
