@@ -1,0 +1,11 @@
+namespace atomicfile
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs, std.sys.Env } fails { std.sys.IoError } {
+    let .Some(path) = std.sys.Env.arg(0) else { return 2 }
+    write_text(path,"old")?
+    let blocked = try { write_text(path,"lost")?; false } catch { e => { if e.kind != .Exists { fail e }; true } }
+    if !blocked || (std.sys.Fs.read_text(path) ?? "") != "old" { return 2 }
+    write_text(path,"new",true)?
+    std.sys.Stdio.write_out(std.sys.Fs.read_text(path) ?? "")?
+    0
+}
