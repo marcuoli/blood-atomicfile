@@ -1,6 +1,6 @@
 # blood-atomicfile
 
-Atomic file publication for Blood 0.0.25. The import namespace is `atomicfile`. Licensed under UPL 1.0.
+Atomic file publication for Blood 0.0.26. The import namespace is `atomicfile`. Licensed under UPL 1.0.
 
 ## Usage
 
@@ -16,7 +16,7 @@ Use application-controlled paths in trusted directories. Replacement has last-wr
 
 ## Reproduce the contract
 
-Use the official [Blood toolchain](https://github.com/anomalyco/blood/releases/tag/v0.0.25).
+Use the official [Blood toolchain](https://github.com/anomalyco/blood/releases/tag/v0.0.26).
 From an isolated checkout run the following commands.
 
 ```sh
